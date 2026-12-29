@@ -1,135 +1,129 @@
-import { type SanityDocument } from "next-sanity";
-import { client } from "@/lib/sanityClient";
+import type { Metadata } from "next";
 import AllCaseStudies from "@/components/caseStudies/AllCaseStudies";
-import { Metadata } from "next";
-import { POST } from "@/app/api/chat/route";
 
-const POSTS_PER_PAGE = 10;
+const SITE_URL = "https://zelphine.com";
+const PAGE_URL = `${SITE_URL}/case-studies`;
+const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
+
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Software Development Case Studies | AI, SaaS & Full-Stack Projects | Zelphine",
+      "Software & AI Project Case Studies | Zelphine",
   },
-
   description:
-    "Explore real software engineering case studies featuring AI applications, SaaS platforms, custom web applications, internal tools, and scalable full-stack systems. Learn how each project was architected, the technologies used, engineering tradeoffs, and measurable business outcomes.",
-
-  keywords: [
-    "software development case studies",
-    "AI case studies",
-    "SaaS case study",
-    "software engineering portfolio",
-    "full stack projects",
-    "Next.js projects",
-    "React projects",
-    "AI applications",
-    "custom software examples",
-    "business automation projects",
-    "enterprise software case study",
-    "system architecture",
-    "backend architecture",
-    "API development",
-    "engineering portfolio",
-    "software architecture examples",
-    "technical case studies",
-    "real software projects",
-    "Zelphine case studies",
-  ],
-
+    "Explore Zelphine's software and AI project case studies, covering career guidance platforms, resume intelligence, responsible AI, and custom web applications. Discover the problems, technical approaches, tools, and engineering decisions behind each project.",
   alternates: {
-    canonical: "https://zelphine.com/case-studies",
+    canonical: PAGE_URL,
   },
-
   openGraph: {
-    title:
-      "Software Engineering Case Studies | AI, SaaS & Full-Stack Projects",
-
+    title: "Software & AI Project Case Studies | Zelphine",
     description:
-      "Discover how complex software systems are designed and built—from AI-powered applications and SaaS platforms to scalable web systems, APIs, and business automation tools.",
-
-    url: "https://zelphine.com/case-studies",
-
+      "Explore software and AI projects built by Zelphine. See the problems addressed, technologies used, system architecture, and engineering decisions behind each project.",
+    url: PAGE_URL,
     siteName: "Zelphine",
-
     type: "website",
-
     images: [
       {
-        url: "/og-image.png",
+        url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Software Engineering Case Studies by Zelphine",
+        alt: "Software and AI project case studies by Zelphine",
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
-
-    title:
-      "Software Engineering Case Studies | AI, SaaS & Full-Stack Projects",
-
+    title: "Software & AI Project Case Studies | Zelphine",
     description:
-      "Explore real engineering case studies covering AI applications, SaaS platforms, scalable architectures, APIs, and production-ready software.",
-
-    images: ["/og-image.png"],
+      "Discover Zelphine's software and AI projects, including career guidance, resume intelligence, responsible AI, and custom web applications.",
+    images: [OG_IMAGE_URL],
   },
-
   robots: {
     index: true,
     follow: true,
   },
 };
 
-const POSTS_QUERY = `{
-  "posts": *[
-    _type == "post"
-    && defined(slug.current)
-    && "Case Study" in categories[]->title
-  ] | order(publishedAt desc) [$start...$end] {
-    _id, title, slug, publishedAt,
-    mainImage {
-      alt,
-      asset->{
-        url
-      }
-    },
-    categories[]->{title, slug}
+const CASE_STUDY_SCHEMA_ITEMS = [
+  {
+    name: "CareerSathi AI",
+    url: `${SITE_URL}/case-studies/careersathi`,
   },
-  "totalCount": count(*[
-    _type == "post"
-    && defined(slug.current)
-    && "Case Study" in categories[]->title
-  ])
-}`;
+  {
+    name: "HireWise Pipeline",
+    url: `${SITE_URL}/case-studies/hirewise`,
+  },
+  {
+    name: "Aegis AI",
+    url: `${SITE_URL}/case-studies/aegis-ai`,
+  },
+  // Uncomment if Lumina is active on /case-studies:
+  // {
+  //   name: "Lumina",
+  //   url: `${SITE_URL}/case-studies/lumina`,
+  // },
+];
 
-const options = { next: { revalidate: 86400 } };
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: "Software Engineering Case Studies | Zelphine",
+      description:
+        "Selected AI applications, SaaS platforms, and full-stack software engineering case studies by Zelphine.",
+      isPartOf: {
+        "@type": "WebSite",
+        url: SITE_URL,
+        name: "Zelphine",
+      },
+      mainEntity: {
+        "@id": `${PAGE_URL}#itemlist`,
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${PAGE_URL}#itemlist`,
+      itemListElement: CASE_STUDY_SCHEMA_ITEMS.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Case Studies",
+          item: PAGE_URL,
+        },
+      ],
+    },
+  ],
+};
 
-export default async function CaseStudiesPage({
-  searchParams
-}: {
-  searchParams: Promise<{ page?: string }>
-}) {
-  const resolvedParams = await searchParams;
-  const page = Number(resolvedParams.page) || 1;
-  const start = (page - 1) * POSTS_PER_PAGE;
-  const end = page * POSTS_PER_PAGE;
+// Keep POSTS_QUERY commented until re-enabling Sanity pagination:
+// const POSTS_PER_PAGE = 10;
+// const POSTS_QUERY = `{ ... }`;
+// const options = { next: { revalidate: 86400 } };
 
-  // const { posts, totalCount } = await client.fetch<
-  //   { 
-  //     posts: SanityDocument[]; 
-  //     totalCount: number; 
-  //   }
-  // >(
-  //   POSTS_QUERY,
-  //   { start, end }, 
-  //   // options
-  // );
-  const totalCount = 4
-  const pages = Math.ceil(totalCount/POSTS_PER_PAGE)
+export default function CaseStudiesPage() {
   return (
-    <AllCaseStudies
-    //  posts={posts}
-     totalCount={ pages> 1 ? pages : 1} page={page} />
-  ); 
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
+      <AllCaseStudies totalCount={1} page={1} />
+    </>
+  );
 }

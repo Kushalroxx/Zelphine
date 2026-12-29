@@ -15,14 +15,13 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const navItems = [
-    { href: "/#capabilities", label: "SERVICES" },
-    { href: "/case-studies", label: "CASE STUDIES" },
-    // { href: "/showcase", label: "SHOWCASE" },
-    { href: "/insights", label: "INSIGHTS" },
-    {href:"/pricing", label:"Project Estimates"},
-    { href: "/about", label: "ABOUT" },
-    { href: "/contactus", label: "CONTACT" },
-  ];
+  { href: "/services", label: "SERVICES" },
+  { href: "/case-studies", label: "WORK" },
+  { href: "/showcase", label: "SHOWCASE" },
+  { href: "/insights", label: "INSIGHTS" },
+  { href: "/about", label: "ABOUT" },
+  { href: "/contactus", label: "CONTACT" },
+];
   const [isOpen, setIsOpen] = useState(false);
 
 

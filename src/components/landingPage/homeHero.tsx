@@ -62,7 +62,7 @@ export default function HomeHero() {
                   </span>
 
                   <span className="text-[9px] md:text-xs font-medium text-slate-600 group-hover:text-slate-900">
-                    <span className="font-bold text-slate-900 group-hover:text-purple-700"> Engineering Sprints Start at ₹ 15,000 </span>
+                    <span className="font-bold text-slate-900 group-hover:text-purple-700"> Engineering Sprints Start at ₹ 10,000 </span>
                   </span>
 
                   <svg className="h-3 w-3 md:w-4 md:h-4 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">

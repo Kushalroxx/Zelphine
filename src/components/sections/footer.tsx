@@ -1,85 +1,185 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import React from 'react'
-import logoImg from '../../../public/assets/logo.png'
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+import logoImg from "../../../public/assets/logo.png";
+
+const companyLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/services", label: "Services" },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/showcase", label: "Showcase" },
+  { href: "/insights", label: "Insights" },
+  { href: "/contactus", label: "Contact" },
+];
+
+const legalLinks = [
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Service" },
+];
+
+const socialLinks = [
+  { href: "https://x.com/zelphinetech", label: "Twitter (X)" },
+  { href: "https://www.linkedin.com/company/zelphine", label: "LinkedIn" },
+  { href: "https://github.com/orgs/Zelphine-Tech", label: "GitHub" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border px-6 md:px-10 py-16 bg-background">
-      <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:items-start flex-wrap max-w-7xl mx-auto">
-        
-        {/* Brand Section */}
-        <div className="lg:w-1/4 min-w-[250px] space-y-5">
-           <Link href="/" className="text-xl md:text-2xl flex items-center gap-3">
-             <Image src={logoImg} className="w-8 md:w-10 h-8 md:h-10" alt="Zelphine Logo" />
-             <span className="font-black tracking-tight text-foreground">ZELPHINE</span>
-           </Link>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-            Engineering scalable software, custom AI pipelines, and high-performance digital platforms.
+    <footer className="border-t border-border bg-background px-6 py-12 md:px-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-12 xl:flex-row xl:items-start xl:justify-between xl:gap-16">
+        {/* Brand */}
+        <div className="space-y-5 xl:w-64 xl:shrink-0">
+          <Link
+            href="/"
+            aria-label="Zelphine homepage"
+            className="inline-flex items-center gap-3"
+          >
+            <Image
+              src={logoImg}
+              className="h-8 w-8 object-contain md:h-10 md:w-10"
+              alt="Zelphine logo"
+            />
+            <span className="text-xl font-black tracking-tight text-foreground md:text-2xl">
+              ZELPHINE
+            </span>
+          </Link>
+
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Building custom software, AI-powered applications and
+            high-performance websites that help businesses move forward.
           </p>
+
+          <Link
+            href="/contactus"
+            className="inline-flex items-center text-sm font-semibold text-foreground transition-colors hover:text-primary"
+          >
+            Let&apos;s build something together
+            <span className="ml-2" aria-hidden="true">
+              ↗
+            </span>
+          </Link>
         </div>
 
-        {/* Links Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-10 flex-grow">
-          
+        {/* Footer Navigation */}
+        <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:gap-x-8 lg:grid-cols-5">
+          {/* Location */}
           <div>
-            <h2 className="font-bold text-foreground mb-4 text-xs uppercase tracking-widest">Location</h2>
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground">
+              Location
+            </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li>Remote First Studio</li>
-              <li>HQ: West Bengal, India</li>
+              <li>Remote-first</li>
+              <li>Kolkata, West Bengal, India</li>
             </ul>
           </div>
 
+          {/* Contact */}
           <div>
-            <h2 className="font-bold text-foreground mb-4 text-xs uppercase tracking-widest">Contact</h2>
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground">
+              Contact
+            </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <a href="mailto:support@zelphine.com" className="hover:text-primary transition-colors font-medium">
-                  support@zelphine.com
+                <a
+                  href="mailto:info@zelphine.com"
+                  className="break-words font-medium transition-colors hover:text-primary"
+                >
+                  info@zelphine.com
                 </a>
               </li>
               <li>
-                <a href="https://wa.me/918515013506" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors font-medium">
-                  WhatsApp: +91 85150 13506
+                <a
+                  href="https://wa.me/918515013506"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium transition-colors hover:text-primary"
+                >
+                  WhatsApp
                 </a>
+              </li>
+              <li>
+                <Link
+                  href="/contactus"
+                  className="font-medium transition-colors hover:text-primary"
+                >
+                  Contact form
+                </Link>
               </li>
             </ul>
           </div>
 
+          {/* Social */}
           <div>
-            <h2 className="font-bold text-foreground mb-4 text-xs uppercase tracking-widest">Social</h2>
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground">
+              Follow Us
+            </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li><a href="https://x.com/zelphinetech" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Twitter (X)</a></li>
-              <li><a href="https://www.linkedin.com/company/zelphine" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a></li>
-              <li><a href="https://github.com/orgs/Zelphine-Tech" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">GitHub</a></li>
+              {socialLinks.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-primary"
+                  >
+                    {social.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h2 className="font-bold text-foreground mb-4 text-xs uppercase tracking-widest">Company</h2>
+          {/* Explore */}
+          <nav aria-label="Footer navigation">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground">
+              Explore
+            </h2>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
-              <li><Link href="/pricing" className="hover:text-primary transition-colors">Pricing Structure</Link></li>
-              <li><Link href="/case-studies" className="hover:text-primary transition-colors">Case Studies</Link></li>
-              <li><Link href="/insights" className="hover:text-primary transition-colors">Insights</Link></li>
+              {companyLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
+          {/* Legal */}
+          <nav aria-label="Legal" className="col-span-2 sm:col-span-1">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground">
+              Legal
+            </h2>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-muted-foreground sm:block sm:space-y-2.5">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="transition-colors hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
 
-      {/* Copyright & Legal */}
-      <div className="mt-16 border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4 max-w-7xl mx-auto">
-        <div className="text-xs text-muted-foreground font-medium">
+      {/* Copyright */}
+      <div className="mx-auto mt-14 flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-border pt-8 text-center md:flex-row md:text-left">
+        <p className="text-xs font-medium text-muted-foreground">
           © {new Date().getFullYear()} ZELPHINE. All rights reserved.
-        </div>
-        <div className="flex gap-6 text-xs text-muted-foreground">
-          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-          <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
-        </div>
+        </p>
+
+        <p className="text-xs text-muted-foreground">
+          Designed and engineered with purpose.
+        </p>
       </div>
     </footer>
-  )
+  );
 }
