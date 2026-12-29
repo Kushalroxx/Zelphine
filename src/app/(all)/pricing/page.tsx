@@ -1,6 +1,8 @@
 // import PricingPage from '@/components/pricing/pricingPage';
 // import { Metadata } from 'next'
 
+import { permanentRedirect } from "next/navigation";
+
 // export const metadata: Metadata = {
 //   title: "Software Development Pricing | Custom SaaS, AI & Web Development Costs | Zelphine",
 
@@ -80,3 +82,8 @@
 // export default function page() {
 //   return <PricingPage />
 // };
+export default function page() {
+  return (
+  permanentRedirect("/services")
+  )
+}
