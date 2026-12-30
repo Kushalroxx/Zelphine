@@ -37,9 +37,9 @@
   --sidebar-border: oklch(0 0 0);
   --sidebar-ring: oklch(0.79 0.10 274.72);
 
-  --font-sans: DM Sans, sans-serif;
-  --font-serif: DM Sans, sans-serif;
-  --font-mono: Space Mono, monospace;
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-serif: var(--font-poppins), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
 
   --radius: 1rem;
   

@@ -71,7 +71,7 @@ export default function DisplayBlog({
       <div className="flex items-start justify-between gap-3">
         <Link
           href="/insights"
-          className="group flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-purple-600"
+          className="group flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary"
         >
           <span
             aria-hidden="true"
@@ -82,24 +82,24 @@ export default function DisplayBlog({
           Back to Insights
         </Link>
         {categoryTitle && (
-          <span className="rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[9px] font-medium text-purple-600 md:text-xs">
+          <span className="rounded-md border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-primary md:text-xs">
             {categoryTitle}
           </span>
         )}
       </div>
 
       <header className="flex flex-col gap-6">
-        <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-gray-900 md:text-5xl lg:text-6xl">
+        <h1 className="text-4xl font-black leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl">
           {post.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-gray-100 pb-8 text-sm text-gray-500">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border/20 pb-8 text-sm text-muted-foreground">
           <Link
             href="/about"
-            className="flex items-center gap-2 transition-colors hover:text-purple-600"
+            className="flex items-center gap-2 transition-colors hover:text-primary"
           >
             <Image src={logo} className="w-6" alt="Zelphine Logo" />
-            <span className="font-medium text-gray-900">Zelphine Team</span>
+            <span className="font-semibold text-foreground">Zelphine Team</span>
           </Link>
           {validDate && (
             <>
@@ -133,7 +133,7 @@ export default function DisplayBlog({
       )}
 
       <div className="mx-auto w-full max-w-3xl">
-        <article className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-h2:mb-6 prose-h2:mt-12 prose-h2:text-3xl prose-p:mb-6 prose-p:leading-relaxed prose-p:text-gray-700 prose-a:font-medium prose-a:text-purple-600 prose-a:no-underline hover:prose-a:text-purple-700 hover:prose-a:underline prose-strong:font-bold prose-strong:text-gray-900 prose-code:rounded prose-code:bg-purple-50 prose-code:px-1 prose-code:font-medium prose-code:text-purple-600 prose-blockquote:rounded-r-lg prose-blockquote:border-l-4 prose-blockquote:border-purple-500 prose-blockquote:bg-gray-50 prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:italic prose-li:text-gray-700 prose-li:marker:text-purple-500">
+        <article className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-foreground prose-h2:mb-6 prose-h2:mt-12 prose-h2:text-3xl prose-p:mb-6 prose-p:leading-relaxed prose-p:text-foreground/85 prose-a:font-medium prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:font-bold prose-strong:text-foreground prose-code:rounded prose-code:bg-primary/10 prose-code:px-1 prose-code:font-medium prose-code:text-primary prose-blockquote:rounded-r-lg prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-muted prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:italic prose-li:text-foreground/85 prose-li:marker:text-primary">
           {Array.isArray(post.body) && (
             <PortableText
               value={post.body}
@@ -147,45 +147,38 @@ export default function DisplayBlog({
         </article>
 
         <div className="mt-20">
-          <div className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-center shadow-2xl sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-foreground px-6 py-12 text-center sm:px-12 sm:py-16">
             <div className="relative z-10 flex flex-col gap-4 md:items-center md:gap-6">
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 className="text-3xl font-black tracking-tight text-background sm:text-4xl">
                 Build software, <br />
-                <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                <span className="text-primary">
                   without the headache.
                 </span>
               </h2>
-              <p className="mx-auto max-w-xl text-base text-gray-300 md:text-lg">
+              <p className="mx-auto max-w-xl text-base text-background/75 md:text-lg">
                 We use the same engineering rigor from our internal labs to
                 build your platform. Ready to start?
               </p>
               <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-center">
                 <Link
                   href="/contactus"
-                  className="transform rounded-full bg-white px-8 py-3.5 text-xs font-bold text-slate-900 shadow-sm transition-all hover:-translate-y-1 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-sm"
+                  className="rounded-lg bg-primary px-8 py-3.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:text-sm"
                 >
                   Start Your Project
                 </Link>
                 <Link
                   href="/case-studies"
-                  className="text-xs font-semibold leading-6 text-white transition-colors hover:text-purple-300 md:text-sm"
+                  className="text-xs font-semibold leading-6 text-background transition-colors hover:text-primary md:text-sm"
                 >
                   Explore case studies <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/services"
-                  className="text-xs font-semibold leading-6 text-white transition-colors hover:text-purple-300 md:text-sm"
+                  className="text-xs font-semibold leading-6 text-background transition-colors hover:text-primary md:text-sm"
                 >
                   View services <span aria-hidden="true">→</span>
                 </Link>
               </div>
-            </div>
-
-            <div
-              className="pointer-events-none absolute -top-24 left-0 z-0 transform-gpu blur-3xl"
-              aria-hidden="true"
-            >
-              <div className="aspect-[1404/767] w-[87.75rem] bg-gradient-to-r from-[#80caff] to-[#4f46e5] opacity-20" />
             </div>
           </div>
         </div>

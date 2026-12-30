@@ -192,13 +192,42 @@ export default async function IndexPage({
     }
   });
 
+  const INSIGHTS_JSON_LD = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": "https://zelphine.com/insights#blog",
+        url: "https://zelphine.com/insights",
+        name: "Zelphine Engineering Insights",
+        publisher: { "@id": "https://zelphine.com/#organization" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://zelphine.com/insights#breadcrumb",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://zelphine.com" },
+          { "@type": "ListItem", position: 2, name: "Insights", item: "https://zelphine.com/insights" },
+        ],
+      },
+    ],
+  };
+
   return (
-    <AllBlogs
-      posts={cardPosts}
-      categories={allCategories}
-      totalCount={Math.ceil(totalCount / POSTS_PER_PAGE)}
-      page={page}
-      activeCategory={category}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(INSIGHTS_JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
+      <AllBlogs
+        posts={cardPosts}
+        categories={allCategories}
+        totalCount={Math.ceil(totalCount / POSTS_PER_PAGE)}
+        page={page}
+        activeCategory={category}
+      />
+    </>
   );
 }

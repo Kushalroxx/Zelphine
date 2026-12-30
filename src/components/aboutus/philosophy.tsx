@@ -67,12 +67,12 @@ const Philosophy = forwardRef<HTMLDivElement>((props, ref) => {
 
               {/* The Principles */}
               <InViewAnimation delay={0.4}>
-                   <div className="bg-card p-6 sm:p-8 md:p-10 rounded-3xl shadow-lg border border-border">
+                   <div className="bg-card p-6 sm:p-8 md:p-10 rounded-2xl border border-border">
                       <h3 className="text-xl md:text-2xl font-bold text-foreground mb-8">Principles That Guide Every Build</h3>
                       <ul className="space-y-6">
                           {principles.map((item, i) => (
                               <li key={i} className="flex items-start gap-4">
-                                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20 ">
+                                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20">
                                       {item.icon}
                                   </div>
                                   <div>

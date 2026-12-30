@@ -42,17 +42,17 @@ export default function Navbar() {
   initial={{ opacity: 0, y: -5 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 0.2, type: "keyframes" }}
-  className={`fixed left-1/2 -translate-x-1/2 z-[60] font-archivo !text-foreground transition-all duration-300
+  className={`fixed left-1/2 -translate-x-1/2 z-[60] !text-foreground transition-all duration-300
     ${scrolled
-      ? "top-4 w-[90%] rounded-full backdrop-blur border border-zinc-900"
-      : "top-0 w-full rounded-none bg-background/40 bakdrop-blur border-b border-zinc-900"
+      ? "top-3 w-[92%] max-w-7xl rounded-2xl bg-background/90 backdrop-blur-md border border-border shadow-sm"
+      : "top-0 w-full rounded-none bg-background/85 backdrop-blur-md border-b border-border"
     }`}
 >
-  <div className="flex justify-between items-center px-4 md:px-8 p-2 md:py-4">
-    <Link href="/" className="text-lg md:text-2xl ">
-     <div className="flex items-center h-full">
-       <Image src={logoImg} className="w-8 md:w-10 h-8 md:h-10" alt="Zelphine Logo" />
-      <span className="font-bold text-muted-foreground">ZELPHINE</span>
+  <div className="flex justify-between items-center px-4 md:px-8 p-2.5 md:py-3.5 max-w-7xl mx-auto">
+    <Link href="/" className="text-lg md:text-2xl">
+     <div className="flex items-center gap-2 h-full">
+       <Image src={logoImg} className="w-8 md:w-9 h-8 md:h-9 object-contain" alt="Zelphine Logo" />
+      <span className="font-black tracking-tight text-foreground">ZELPHINE</span>
      </div>
     </Link>
 
@@ -64,8 +64,14 @@ export default function Navbar() {
         />
     </div>
     {/* Hamburger */}
-    <div className="lg:hidden text-2xl mt-1 text-muted-foreground">
-      <button onClick={() => setIsOpen(!isOpen)}>
+    <div className="lg:hidden text-2xl flex items-center text-foreground">
+      <button
+        type="button"
+        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        className="p-1.5 rounded-lg border border-transparent hover:border-border transition-colors"
+      >
         {isOpen ? <MdClose /> : <TiThMenu />}
       </button>
     </div>

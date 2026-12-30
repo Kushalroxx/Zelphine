@@ -46,6 +46,70 @@ export const metadata: Metadata = {
   },
 }
 
+import { FAQS, SERVICES } from "@/components/services/servicesData"
+
+const SITE_URL = "https://zelphine.com"
+
+const SERVICES_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: "Custom Software Development Services | Zelphine",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Services", item: PAGE_URL },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${PAGE_URL}#services`,
+      itemListElement: SERVICES.map((service, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          provider: { "@id": `${SITE_URL}/#organization` },
+          areaServed: "Worldwide",
+          url: `${PAGE_URL}#${service.id}`,
+        },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+}
+
 export default function ServicesPage() {
-  return <ServicesPageClient />
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(SERVICES_JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
+      <ServicesPageClient />
+    </>
+  )
 }

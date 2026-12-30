@@ -66,21 +66,22 @@ export default function ProcessGrid() {
   const router = useRouter();
 
   return (
-    <section className="mb:py-12 py-10 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-
+    <section className="py-12 md:py-20 relative overflow-hidden">
       <div className="container mx-auto max-w-7xl relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-14"
         >
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-neutral-900 mb-4">
-            The Execution <span className="text-indigo-600">Protocol</span>
+          <p className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.16em] text-primary mb-4">
+            How We Ship
+          </p>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground mb-4">
+            The Execution <span className="text-primary">Protocol</span>
           </h2>
-          <p className="text-lg text-neutral-600">
+          <p className="text-base md:text-lg text-muted-foreground">
             Predictable engineering that drives real business outcomes.
           </p>
         </motion.div>
@@ -89,38 +90,36 @@ export default function ProcessGrid() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           
-          {steps.map((step, index) => (
+          {steps.map((step) => (
             <motion.div 
               key={step.id}
             //   @ts-ignore
               variants={itemVariants} 
-              className={`
-                relative bg-white p-8 rounded-2xl border border-neutral-200 shadow-sm hover:shadow-xl transition-all duration-300 group
-              `}
+              className="relative flex flex-col bg-card p-7 md:p-8 rounded-2xl border border-border hover:border-primary transition-colors duration-300 group"
             >
               <div className="flex justify-between items-start mb-6">
-                <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
                   {step.icon}
                 </div>
-                <span className="font-mono text-xs font-bold text-neutral-300 group-hover:text-indigo-600 transition-colors duration-300">
+                <span className="font-mono text-xs font-bold text-muted-foreground group-hover:text-primary transition-colors duration-300">
                   STEP {step.id}
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold text-neutral-900 mb-3">
+              <h3 className="text-xl font-bold text-foreground mb-3">
                 {step.title}
               </h3>
-              <p className="text-neutral-600 text-sm leading-relaxed mb-6">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 {step.description}
               </p>
 
-              <div className="pt-4 border-t border-neutral-100 mt-auto">
-                 <p className="text-xs font-bold text-indigo-600 flex items-center gap-2 group-hover:translate-x-1 transition-transform duration-300">
-                    <ArrowRight className="w-3 h-3" /> 
-                    {step.outcome}
+              <div className="pt-4 border-t border-border/20 mt-auto">
+                 <p className="text-xs font-bold text-primary flex items-center gap-2">
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> 
+                    <span>{step.outcome}</span>
                  </p>
               </div>
             </motion.div>
@@ -128,13 +127,13 @@ export default function ProcessGrid() {
           <motion.div 
         //   @ts-ignore
              variants={itemVariants}
-             className="bg-indigo-600 p-8 rounded-2xl flex flex-col justify-center items-center text-center text-white shadow-xl hover:bg-indigo-700 transition-colors"
+             className="bg-primary border border-border p-8 rounded-2xl flex flex-col justify-center items-center text-center text-primary-foreground transition-colors"
           >
-             <h3 className= " text-xl md:text-2xl font-bold mb-2">Ready to Initialize?</h3>
-             <p className="text-indigo-100 mb-6 text-sm">Stop guessing. Start building the right product.</p>
+             <h3 className="text-xl md:text-2xl font-bold mb-2">Ready to Initialize?</h3>
+             <p className="text-primary-foreground/85 mb-6 text-sm">Stop guessing. Start building the right product.</p>
              <button 
                onClick={() => router.push('/contactus')}
-               className="bg-white text-xs md:text-sm text-indigo-600 px-8 py-3 rounded-lg font-bold hover:bg-neutral-100 transition-all hover:scale-105 active:scale-95"
+               className="bg-background text-xs md:text-sm text-foreground border border-border px-7 py-3 rounded-lg font-bold hover:bg-muted transition-colors"
              >
                Start Your Build →
              </button>

@@ -10,7 +10,7 @@ export default function DesktopMenu({ navItems, pathname }:{
         <Link
           key={item.href}
           href={item.href}
-          className={`hover:text-primary/80 transition font-semibold ${pathname.startsWith(item.href) ? "text-primary underline underline-offset-3" : "text-foreground/70"}`}
+          className={`text-sm tracking-wide hover:text-primary transition-colors font-semibold ${pathname.startsWith(item.href) ? "text-primary underline underline-offset-4 decoration-2" : "text-foreground/75"}`}
         >
           {item.label}
         </Link>

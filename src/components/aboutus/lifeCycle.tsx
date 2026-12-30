@@ -24,14 +24,15 @@ export default function Lifecycle() {
           </InViewAnimation>
 
           <InViewAnimation delay={0.2}>
-            <div className="flex flex-wrap justify-center items-center gap-y-4 gap-x-2 md:gap-y-6 md:gap-x-4">
+            <div className="flex flex-wrap justify-center items-center gap-y-4 gap-x-2 md:gap-y-6 md:gap-x-3">
               {processSteps.map((step, index) => (
                 <React.Fragment key={index}>
-                  <div className="bg-muted px-3 md:px-4 py-1.5 md:py-2.5 rounded-full border border-border text-[10px] sm:text-sm md:text-base font-bold text-foreground whitespace-nowrap shadow-sm">
+                  <div className="bg-card px-3.5 md:px-4 py-2 rounded-lg border border-border font-mono text-[10px] sm:text-xs md:text-sm font-bold text-foreground whitespace-nowrap">
+                    <span className="text-primary mr-1.5">0{index + 1}</span>
                     {step}
                   </div>
                   {index !== processSteps.length - 1 && (
-                    <ArrowRight className="w-4 h-4 md:w-5 md:h-5 text-muted-foreground/50 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
                   )}
                 </React.Fragment>
               ))}

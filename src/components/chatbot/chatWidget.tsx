@@ -32,23 +32,23 @@ export default function WhatsAppWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mb-4 bg-white border border-slate-200 rounded-2xl shadow-xl p-4 w-56 origin-bottom-right pointer-events-auto"
+            className="relative mb-4 bg-card border border-border rounded-2xl shadow-lg p-4 w-56 origin-bottom-right pointer-events-auto"
           >
             <button
               onClick={(e) => {
                 e.preventDefault();
                 setShowTooltip(false);
               }}
-              className="absolute top-2 right-2 p-1 text-slate-400 hover:text-slate-700 transition-colors rounded-full hover:bg-slate-100"
+              className="absolute top-2 right-2 p-1 text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-muted"
               aria-label="Close message"
             >
               <X className="w-3.5 h-3.5" />
             </button>
             
-            <p className="text-sm font-medium text-slate-700 pr-3 leading-snug">
+            <p className="text-sm font-medium text-foreground pr-3 leading-snug">
               Prefer to talk to a human? Chat directly with our engineering team.
             </p>
-            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-b border-r border-slate-200 transform rotate-45 pointer-events-none"></div>
+            <div className="absolute -bottom-2 right-6 w-4 h-4 bg-card border-b border-r border-border transform rotate-45 pointer-events-none"></div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -57,6 +57,7 @@ export default function WhatsAppWidget() {
         href={waLink}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat directly with Zelphine on WhatsApp"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         whileHover={{ scale: 1.05 }}

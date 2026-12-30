@@ -75,9 +75,40 @@ export const metadata: Metadata = {
   category: "Software Engineering",
 };
 
+const SITE_URL = "https://zelphine.com";
+const PAGE_URL = `${SITE_URL}/contactus`;
+
+const CONTACT_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: "Contact Zelphine | Request a Software Development Consultation",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Contact", item: PAGE_URL },
+      ],
+    },
+  ],
+};
+
 export default function page() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(CONTACT_JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
       <Contact/>
     </div>
   )

@@ -22,9 +22,9 @@ export default function AboutCTA() {
           </p>
           <Button
               onClick={() => router.push("/contactus")}
-              className="w-full sm:w-auto h-12 md:h-14 px-8 md:px-10 text-sm md:text-base font-bold rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-primary/25 transition-all"
+              className="w-full sm:w-auto h-12 md:h-13 px-8 md:px-10 text-sm md:text-base font-bold rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground transition-colors"
           >
-              Discuss Your Project <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5" />
+              Discuss Your Project <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
           </Button>
             </>
         </InViewAnimation>

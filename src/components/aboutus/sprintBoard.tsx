@@ -5,7 +5,7 @@ import { CheckCircle2 } from 'lucide-react';
 
 export default function SprintBoard() {
   return (
-    <div className="hidden md:block relative w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden bg-card border border-border shadow-2xl flex flex-col font-sans">
+    <div className="hidden md:block relative w-full aspect-square md:aspect-[4/3] rounded-2xl overflow-hidden bg-card border border-border flex flex-col font-sans">
       
       {/* Top Nav / Breadcrumbs */}
       <div className="flex items-center justify-between px-4 md:px-5 py-3 md:py-4 border-b border-border bg-muted/30">

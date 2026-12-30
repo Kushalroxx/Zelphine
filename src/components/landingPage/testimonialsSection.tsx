@@ -71,15 +71,15 @@ const iterations = [
       
       {/* Header Area */}
       <InViewAnimation>
-        <div className="text-center mb-16 ">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/5 text-[10px] md:text-xs font-bold uppercase tracking-widest mb-4 border border-primary/20">
+        <div className="text-center mb-14">
+          <p className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.16em] text-primary mb-4">
             Product Evolution
-          </div>
+          </p>
           <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tight text-foreground">
             Engineering Decisions Behind Our <span className="text-primary">Products.</span>
           </h2>
           <p className="text-muted-foreground text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
-            We don't just ship code and walk away. We analyze user friction, learn from real-world testing, and continuously engineer better product experiences.
+            We don&apos;t just ship code and walk away. We analyze user friction, learn from real-world testing, and continuously engineer better product experiences.
           </p>
         </div>
       </InViewAnimation>
@@ -100,12 +100,12 @@ const iterations = [
             transition={{ type: "spring", stiffness: 100, damping: 20 }}
             className="h-full"
           >
-            <Card className={`h-full flex flex-col border-t-4 ${item.color} shadow-sm hover:shadow-xl transition-all duration-300 bg-card overflow-hidden`}>
+            <Card className="h-full flex flex-col border border-border border-t-4 border-t-primary rounded-2xl hover:border-primary transition-colors duration-300 bg-card overflow-hidden shadow-none">
               
               {/* Project Title */}
-              <CardHeader className="pb-4 border-b border-border/50 bg-muted/20">
+              <CardHeader className="pb-4 border-b border-border/20 bg-muted/40">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-background shadow-sm border border-border/50">
+                  <div className="p-2 rounded-lg bg-background border border-border/40">
                     {item.icon}
                   </div>
                   <CardTitle className="text-lg font-bold text-foreground">
@@ -160,7 +160,7 @@ const iterations = [
       <InViewAnimation>
         <div className="flex justify-center px-4">
           <Link href="/case-studies">
-            <button className="px-5 md:px-8 py-3 md:py-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl text-sm font-bold transition-all shadow-lg hover:shadow-primary/25 flex items-center gap-2 group">
+            <button className="px-6 md:px-8 py-3.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-sm font-bold transition-colors flex items-center gap-2 group">
                See How We Built These Products
                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'High-Performance Digital Architecture',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#ffffff',
+    background_color: '#fafaf7',
+    theme_color: '#5b43f5',
     icons: [
       {
         src: '/web-app-manifest-192x192.png',

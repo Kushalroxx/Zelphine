@@ -46,8 +46,8 @@ export default function AegisAIMock() {
         {/* Dashboard Body */}
         <div className="flex-1 flex flex-col sm:flex-row overflow-hidden relative">
           
-          {/* Ambient Background Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-purple-500/20 blur-[80px] pointer-events-none z-0"></div>
+          {/* Subtle panel backdrop */}
+          <div className="absolute inset-0 bg-white/[0.01] pointer-events-none z-0"></div>
 
           {/* Left Panel: Live Traffic Feed */}
           <div className="w-full sm:w-[45%] p-4 border-b sm:border-b-0 sm:border-r border-white/5 flex flex-col justify-end relative z-10 shrink-0">

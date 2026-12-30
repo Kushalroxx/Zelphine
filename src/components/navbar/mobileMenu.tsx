@@ -55,7 +55,12 @@ export default function MobileMenu({
 
               
             </ul>
-             <button className="text-xl cursor-pointer text-foreground" onClick={() => closeMenu()}>
+             <button
+               type="button"
+               aria-label="Close navigation menu"
+               className="text-xl cursor-pointer text-foreground p-1.5 rounded-lg border border-transparent hover:border-border transition-colors"
+               onClick={() => closeMenu()}
+             >
                         {isOpen ? <MdClose /> : <TiThMenu />}
                       </button>
 

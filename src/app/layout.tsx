@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Space_Mono } from "next/font/google";
 import "./globals.css";
 import NextTopLoader from 'nextjs-toploader';
 import Navbar from "@/components/sections/navbar";
@@ -8,10 +8,85 @@ import Script from "next/script";
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600', '700', '800', '900'],
   display: 'swap',
   variable: '--font-poppins',
 });
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  display: 'swap',
+  variable: '--font-space-mono',
+});
+
+const SITE_URL = "https://zelphine.com";
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Zelphine",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/assets/logo.png`,
+      },
+      image: `${SITE_URL}/og-image.png`,
+      description:
+        "Zelphine is a custom software development company building AI applications, SaaS platforms, internal business tools, APIs, and modern web applications.",
+      email: "info@zelphine.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kolkata",
+        addressRegion: "West Bengal",
+        addressCountry: "IN",
+      },
+      sameAs: [
+        "https://x.com/zelphinetech",
+        "https://www.linkedin.com/company/zelphine",
+        "https://github.com/orgs/Zelphine-Tech",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: "info@zelphine.com",
+        telephone: "+91-8515013506",
+        availableLanguage: ["English"],
+      },
+      founder: [
+        {
+          "@type": "Person",
+          name: "Saswata Pal",
+          jobTitle: "Co-Founder & AI/ML Engineer",
+          sameAs: "https://www.linkedin.com/in/saswata-pal7/",
+        },
+        {
+          "@type": "Person",
+          name: "Benu Gopal Kanjilal",
+          jobTitle: "Co-Founder & AI/ML & Data Pipeline Developer",
+          sameAs: "https://www.linkedin.com/in/benug25/",
+        },
+        {
+          "@type": "Person",
+          name: "Kushal Mondal",
+          jobTitle: "Co-Founder & Full-Stack & AI Application Engineer",
+          sameAs: "https://www.linkedin.com/in/kushal-mondal-25a99b218/",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Zelphine",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en-US",
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zelphine.com"),
@@ -183,14 +258,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${poppins.variable} ${spaceMono.variable}`}>
       <body className={`m-0 p-0 ${poppins.className} antialiased selection:!bg-primary selection:text-white`}>
-        <NextTopLoader color="#9D00FF" showSpinner={false} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
+        <NextTopLoader color="#5b43f5" showSpinner={false} />
         <Navbar />
         {children}
         <ChatWidget />
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-48XY6THQD4"></Script>
-        <Script>
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-48XY6THQD4" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -199,7 +280,7 @@ export default function RootLayout({
   gtag('config', 'G-48XY6THQD4');
   `}
         </Script>
-        <Script type="text/javascript">
+        <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

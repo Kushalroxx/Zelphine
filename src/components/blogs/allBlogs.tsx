@@ -24,32 +24,32 @@ export default function AllBlogs({
   const router = useRouter();
 
   return (
-    <main className="min-h-screen  text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-      <section className="container mx-auto px-6 pb-16 pt-20 md:pt-32">
+    <main className="min-h-screen text-foreground selection:bg-primary/20 selection:text-primary">
+      <section className="container mx-auto px-6 pb-16 pt-24 md:pt-32">
         <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-widest text-blue-600 md:text-xs">
-              The Agency
+            <p className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-primary md:text-xs">
+              The Engineering Journal
             </p>
-            <h1 className="mb-8 text-[36px] font-extrabold leading-[0.9] tracking-tighter text-slate-900 md:text-6xl lg:text-7xl">
+            <h1 className="mb-6 text-[36px] font-black leading-[1.02] tracking-tighter text-foreground md:text-6xl lg:text-7xl">
               Insights.
             </h1>
-            <p className="max-w-2xl text-base font-light leading-relaxed text-slate-500 md:text-lg lg:text-xl">
+            <p className="max-w-2xl text-base font-normal leading-relaxed text-muted-foreground md:text-lg lg:text-xl">
               Engineering, design, and strategy for building the next generation
               of digital products.
             </p>
           </motion.div>
 
-          <ScrollArea className="w-full whitespace-nowrap pb-4 pt-4">
+          <ScrollArea className="w-full whitespace-nowrap pb-4 pt-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="flex w-max gap-3"
+              transition={{ delay: 0.25, duration: 0.5 }}
+              className="flex w-max gap-2.5"
             >
               {categories.map((cat) => {
                 const isActive =
@@ -68,10 +68,10 @@ export default function AllBlogs({
                         );
                       }
                     }}
-                    className={`text-xs md:text-sm ${
+                    className={`rounded-lg text-xs md:text-sm font-semibold ${
                       isActive
-                        ? ""
-                        : "border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-950/10"
+                        ? "bg-primary text-primary-foreground border border-primary"
+                        : "border border-border bg-card text-foreground hover:border-primary hover:bg-muted"
                     }`}
                   >
                     {cat.title}
@@ -80,7 +80,7 @@ export default function AllBlogs({
               })}
             </motion.div>
             <ScrollBar
-              className="h-2.5 bg-slate-100 [&>div]:bg-zinc-400"
+              className="h-2 bg-muted [&>div]:bg-muted-foreground/40"
               orientation="horizontal"
             />
           </ScrollArea>
@@ -88,11 +88,11 @@ export default function AllBlogs({
       </section>
 
       <section className="container mx-auto mb-24 px-6">
-        <div className="mb-12 flex items-center justify-between border-b border-slate-200 pb-4">
+        <div className="mb-12 flex items-center justify-between border-b border-border pb-4">
           <motion.h2
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-2xl font-bold text-slate-900"
+            className="text-2xl font-black tracking-tight text-foreground"
           >
             {page > 1 ? "All Thinking" : "Latest Thinking"}
           </motion.h2>

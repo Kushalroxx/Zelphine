@@ -44,9 +44,9 @@ export default function BlogCard({
     >
       <Link
         href={`/insights/${post.slug.current}`}
-        className="flex h-full flex-col"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 hover:border-primary"
       >
-        <div className="relative mb-6 aspect-[5/3] w-full overflow-hidden rounded-xl bg-slate-100">
+        <div className="relative aspect-[5/3] w-full overflow-hidden border-b border-border bg-muted">
           <Image
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -56,32 +56,32 @@ export default function BlogCard({
           />
         </div>
 
-        <div className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col p-5 md:p-6">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-primary">
               {categoryLabel}
             </span>
             {formattedDate ? (
               <time
                 dateTime={post.publishedAt ?? undefined}
-                className="font-mono text-xs text-slate-400"
+                className="font-mono text-[10px] text-muted-foreground"
               >
                 {formattedDate}
               </time>
             ) : null}
           </div>
 
-          <h3 className="mb-3 line-clamp-2 text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600">
+          <h3 className="mb-3 line-clamp-2 text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary md:text-xl">
             {post.title}
           </h3>
 
-          <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-slate-500">
+          <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {post.previewText}
           </p>
 
-          <div className="mt-auto flex items-center border-t border-slate-100 pt-4 text-xs font-semibold text-slate-900 transition-colors group-hover:text-blue-600">
+          <div className="mt-auto flex items-center border-t border-border/20 pt-4 font-mono text-xs font-bold text-foreground transition-colors group-hover:text-primary">
             Read Article{" "}
-            <span className="ml-1 transition-transform group-hover:translate-x-1">
+            <span className="ml-1.5 transition-transform group-hover:translate-x-1" aria-hidden="true">
               →
             </span>
           </div>
